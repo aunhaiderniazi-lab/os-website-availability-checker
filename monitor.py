@@ -81,7 +81,7 @@ class BoundedPriorityQueue:
 
 
 def probe_url(target: dict) -> dict:
-    """Perform a single HTTP HEAD/GET probe with strict socket timeout."""
+    """Perform a single HTTP GET probe with strict socket timeout."""
     url = target["url"]
     name = target["name"]
     timeout = float(target.get("timeout", 4.0))

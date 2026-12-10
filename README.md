@@ -13,10 +13,12 @@ A multi-threaded and multi-process **Website Availability Checker** built in Pyt
 | File | Description |
 | :--- | :--- |
 | `monitor.py` | Main OS concurrent monitor implementing bounded priority queue, `Lock`/`Condition`/`Semaphore` synchronization, `SIGINT` handler, logging, and Thread vs. Process benchmarking. |
-| `urls.json` | Sample target endpoints configured with priority levels (`1` = Critical, `2` = Normal, `3` = Low) and timeout thresholds. |
+| `monitor.sh` | POSIX / Bash shell implementation; bounded `FIFO` counting semaphore; `flock` mutual exclusion; `curl`; priority scheduling; concurrent + benchmark modes; `SIGINT` / `TERM` cleanup; `availability_sh.log`. |
+| `urls.json` | Sample Python targets with priority (`1` = Critical, `2` = Normal, `3` = Low) + timeout. |
+| `urls.txt` | Sample shell targets; format `PRIORITY\|NAME\|URL\|TIMEOUT_SECONDS`. |
 | `README.md` | Architecture overview, OS concepts mapping, and usage instructions. |
 
-## Quick Start (Zero External Dependencies — Python 3.8+ Stdlib Only)
+## Quick Start - Python (Zero External Dependencies - Python 3.8+ Stdlib Only)
 
 1. **Clone the repository:**
    ```bash
@@ -29,12 +31,36 @@ A multi-threaded and multi-process **Website Availability Checker** built in Pyt
    ```
 3. **Run continuous monitoring (press `Ctrl+C` to test graceful `SIGINT` shutdown):**
    ```bash
-   python monitor.py --mode thread --workers 4 --interval 5
+   python monitor.py --mode thread --workers 4 --cycles 0 --interval 5
    ```
 4. **Benchmark Sequential vs. Multi-Threaded vs. Multi-Process execution:**
    ```bash
    python monitor.py --mode benchmark --workers 4
    ```
+
+### Shell runner (`monitor.sh`)
+
+```bash
+chmod +x monitor.sh
+./monitor.sh -w 4 -n 1
+./monitor.sh -w 4 -n 0 -i 5      # infinite; Ctrl+C for shutdown
+./monitor.sh -m benchmark -w 4
+./monitor.sh -c urls.txt -w 8 -n 1
+```
+
+**Requirements:** `bash`, `curl`, `flock`, `sort`, `grep`, `awk`, `mktemp`, `date`; `python3` only used as a fallback for millisecond timestamps on platforms where `date +%s%3N` isn't available.
+
+**Shell target format** (`urls.txt`, blank lines + `#` comments allowed):
+
+```text
+# PRIORITY|NAME|URL|TIMEOUT_SECONDS
+# Priority: 1 = Critical, 2 = Normal, 3 = Low
+1|GitHub|https://github.com|3
+1|CriticalOK|http://127.0.0.1:8000/ok|2
+3|Python Docs|https://docs.python.org|4
+```
+
+**Output:** per-check lines + summary; logs `availability_sh.log`. Shell `3xx`, `2xx` count UP; other `HTTP nnn` statuses count DOWN; `HTTP 000 (Timeout/Unreachable)` means no HTTP response.
 
 ## OS Concepts Demonstrated (Viva Quick Reference)
 * **Critical Section & Mutual Exclusion:** Shared metrics dictionary and `availability.log` writes are serialized via `threading.Lock`.

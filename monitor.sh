@@ -123,6 +123,9 @@ probe_endpoint() {
     if [[ "$http_code" =~ ^[23][0-9]{2}$ ]]; then
         state="UP  "
         detail="HTTP $http_code"
+    elif [[ "$http_code" =~ ^[0-9]{3}$ ]] && [[ "$http_code" != "000" ]]; then
+        state="DOWN"
+        detail="HTTP $http_code"
     else
         state="DOWN"
         detail="HTTP ${http_code:-000} (Timeout/Unreachable)"
