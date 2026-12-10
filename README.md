@@ -74,7 +74,7 @@ chmod +x monitor.sh
 ./monitor.sh -c urls.txt -w 8 -n 1
 ```
 
-**Requirements:** `bash`, `curl`, `flock`, `sort`, `grep`, `awk`, `mktemp`, `date`; `python3` only used as a fallback for millisecond timestamps on platforms where `date +%s%3N` isn't available. On Windows, run `monitor.sh` inside **Git Bash** or **WSL**; provide `flock` (normally included on Linux; not on stock Git Bash).
+**Requirements:** `bash`, `curl`, `flock`, `sort`, `grep`, `awk`, `mktemp`, `date`; `python3` only used as a fallback for millisecond timestamps on platforms where `date +%s%3N`, Bash `EPOCHREALTIME`, and seconds precision aren't available. `now_ms` accepts `date +%s%3N` only when it returns 13-digit epoch-ms, then uses `EPOCHREALTIME`, `python3`, `date +%s`. On Windows, run `monitor.sh` inside **Git Bash** or **WSL**; provide `flock` (normally included on Linux; not on stock Git Bash); `.gitattributes` sets `*.sh text eol=lf`; fresh checkouts are LF. Existing CRLF checkouts need re-checkout + `git add --renormalize`, `dos2unix`, or WSL LF checkout.
 
 **Shell target format** (`urls.txt`, blank lines + `#` comments allowed):
 

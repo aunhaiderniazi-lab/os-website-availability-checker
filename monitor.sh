@@ -45,7 +45,7 @@ cleanup() {
 
 handle_sigint() {
     STOP_REQUESTED=1
-    printf "\n[SIGINT] Signal caught — draining active child processes & cleaning up...\n"
+    printf "\n[SIGINT] Signal caught - stopping active child processes & cleaning up...\n"
     cleanup
 }
 
@@ -99,10 +99,22 @@ init_semaphore() {
 
 # Portable millisecond timestamp
 now_ms() {
-    if date +%s%3N 2>/dev/null | grep -qv 'N'; then
-        date +%s%3N
-    else
+    local value=""
+    value=$(date +%s%3N 2>/dev/null || true)
+
+    if [[ "$value" =~ ^[0-9]{13}$ ]]; then
+        printf '%s\n' "$value"
+    elif [[ -n "${EPOCHREALTIME:-}" ]]; then
+        local seconds=${EPOCHREALTIME%.*}
+        local fraction=${EPOCHREALTIME#*.}
+        fraction="${fraction}000"
+        local millis=${fraction:0:3}
+        printf '%d\n' "$(( 10#$seconds * 1000 + 10#$millis ))"
+    elif command -v python3 >/dev/null 2>&1; then
         python3 -c 'import time; print(int(time.time()*1000))'
+    else
+        # Seconds precision is the last-resort fallback; epoch-ms is preferred.
+        printf '%s000\n' "$(date +%s)"
     fi
 }
 
