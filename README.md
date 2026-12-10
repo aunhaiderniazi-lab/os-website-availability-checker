@@ -38,6 +38,32 @@ A multi-threaded and multi-process **Website Availability Checker** built in Pyt
    python monitor.py --mode benchmark --workers 4
    ```
 
+### Windows PowerShell
+
+```powershell
+git clone https://github.com/aunhaiderniazi-lab/os-website-availability-checker.git
+Set-Location .\os-website-availability-checker
+
+python monitor.py --mode thread --workers 4 --cycles 1
+python monitor.py --mode benchmark --workers 4
+
+# Ctrl+C for graceful SIGINT shutdown in infinite mode
+python monitor.py --mode thread --workers 4 --cycles 0 --interval 5
+```
+
+### Windows cmd
+
+```bat
+git clone https://github.com/aunhaiderniazi-lab/os-website-availability-checker.git
+cd os-website-availability-checker
+
+python monitor.py --mode thread --workers 4 --cycles 1
+python monitor.py --mode benchmark --workers 4
+
+REM Ctrl+C for graceful SIGINT shutdown in infinite mode
+python monitor.py --mode thread --workers 4 --cycles 0 --interval 5
+```
+
 ### Shell runner (`monitor.sh`)
 
 ```bash
@@ -48,7 +74,7 @@ chmod +x monitor.sh
 ./monitor.sh -c urls.txt -w 8 -n 1
 ```
 
-**Requirements:** `bash`, `curl`, `flock`, `sort`, `grep`, `awk`, `mktemp`, `date`; `python3` only used as a fallback for millisecond timestamps on platforms where `date +%s%3N` isn't available.
+**Requirements:** `bash`, `curl`, `flock`, `sort`, `grep`, `awk`, `mktemp`, `date`; `python3` only used as a fallback for millisecond timestamps on platforms where `date +%s%3N` isn't available. On Windows, run `monitor.sh` inside **Git Bash** or **WSL**; provide `flock` (normally included on Linux; not on stock Git Bash).
 
 **Shell target format** (`urls.txt`, blank lines + `#` comments allowed):
 
