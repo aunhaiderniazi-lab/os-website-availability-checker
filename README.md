@@ -92,3 +92,11 @@ chmod +x monitor.sh
 * **Critical Section & Mutual Exclusion:** Shared metrics dictionary and `availability.log` writes are serialized via `threading.Lock`.
 * **Bounded-Buffer Synchronization:** Producers block on `not_full` (`Condition.wait()`) when queue size reaches `MAX_BUFFER_SIZE`; consumers block on `not_empty` until items arrive or shutdown is signaled.
 * **Process vs. Thread Trade-offs:** Threads share heap memory with low creation/context-switch overhead (ideal for I/O-bound HTTP checks), whereas `multiprocessing` spawns isolated OS processes with separate address spaces and IPC serialization overhead.
+
+## Author
+
+Aun Haider Niazi, BS Information Engineering Technology, Foundation University Islamabad (FUSST)
+
+## License
+
+MIT License. See [LICENSE](LICENSE).
