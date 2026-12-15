@@ -8,6 +8,8 @@ A multi-threaded and multi-process **Website Availability Checker** built in Pyt
 * **Thread vs. Process Concurrency Benchmarking (`--mode benchmark`):** Compares **Sequential**, **Multi-Threaded (`threading`)**, and **Multi-Process (`multiprocessing`)** execution models—measuring wall-clock execution time, throughput (checks/sec), and concurrency speedup.
 * **Graceful Signal Handling (`SIGINT`):** Catches `Ctrl+C` (`signal.SIGINT`) cleanly, sets an atomic shutdown flag, wakes blocked condition variables, drains active workers without zombie processes, and prints a final availability report.
 
+![Checker run against three demo URLs](docs/screenshot.png)
+
 ## Repository Structure
 
 | File | Description |
